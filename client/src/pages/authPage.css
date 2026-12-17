@@ -1,0 +1,126 @@
+.auth-outside {
+  display: flex;
+  justify-content: center;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.auth-main {
+  background: var(--white);
+  margin-top: 30px;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-main);
+  border: 1px solid var(--border-bold);
+  overflow: hidden;
+}
+
+.tab-header {
+  display: flex;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.tab-header button {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-darker);
+  transition: all 0.3s ease;
+}
+
+.tab-header button.active {
+  background: var(--white);
+  color: var(--danger);
+  border-bottom: 3px solid var(--danger);
+}
+
+.auth-content {
+  padding: 32px;
+}
+
+.auth-content h2 {
+  margin-bottom: 24px;
+  color: var(--text-main);
+  font-size: 22px;
+}
+
+.input-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-darkerer);
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-bold);
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: var(--black-hover);
+  box-shadow: var(--focus-ring);
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background-color: var(--text-main);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+  background-color: var(--black-hover);
+}
+
+button[type="submit"]:disabled {
+  background-color: var(--gray-light);
+}
+
+.spinner {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--white-border);
+  border-radius: 50%;
+  border-top-color: var(--white);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.error-text {
+  background: var(--error-bg);
+  color: var(--danger);
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 15px;
+  border-left: 4px solid var(--danger);
+}

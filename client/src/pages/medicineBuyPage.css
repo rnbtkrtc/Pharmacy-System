@@ -1,0 +1,29 @@
+.promo-price-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.promo-badge {
+  background-color: var(--danger);
+  color: var(--white);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.promo-old {
+  color: var(--gray-light);
+  text-decoration: line-through;
+  font-size: 16px;
+}
+
+.promo-new {
+  color: var(--success);
+  font-weight: 700;
+  font-size: 18px;
+}

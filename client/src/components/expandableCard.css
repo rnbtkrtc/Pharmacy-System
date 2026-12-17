@@ -1,0 +1,124 @@
+.generic-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--border-bold);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.2s ease;
+  cursor: default;
+}
+
+.generic-card:hover {
+  border-color: var(--border-bold);
+  box-shadow: var(--shadow-main);
+}
+
+.generic-card.can-expand .card-main {
+  cursor: pointer;
+}
+
+.generic-card.can-expand .card-main:hover {
+  background-color: var(--bg-subtle);
+}
+
+.card-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+}
+
+.card-info h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+  color: var(--text-main);
+}
+
+.card-info p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--gray-muted);
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-actions button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+  color: var(--white);
+}
+
+.btn-accept {
+  background-color: #20b857;
+}
+.btn-delete,
+.btn-decline {
+  background-color: var(--danger);
+}
+
+.btn-edit {
+  background-color: var(--blue);
+}
+
+.btn-accept:hover,
+.btn-delete:hover,
+.btn-decline:hover,
+.btn-edit:hover {
+  filter: brightness(0.9);
+}
+
+.card-actions button:disabled {
+  background-color: var(--border-bold);
+  color: var(--gray-disabled);
+  cursor: not-allowed;
+  filter: none;
+}
+
+.card-details {
+  background: var(--bg-page);
+  border-top: 1px solid var(--border-bold);
+  padding: 24px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.detail-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.detail-group span {
+  font-size: 14px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+}

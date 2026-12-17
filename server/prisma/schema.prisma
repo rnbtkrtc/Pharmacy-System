@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "library"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserStatus {
+  PENDING
+  APPROVED
+}
+
+model User {
+  id             Int         @id @default(autoincrement())
+  email          String
+  passwordHash   String
+  status         UserStatus  @default(PENDING)
+  createdAt      DateTime    @default(now())
+  pharmacyName   String
+  pharmacistName String
+  GLN            String
+  address        String      @db.Text
+  phone          String
+  isDeleted      Boolean
+  orders         Order[]
+}
+
+
+model Medicine {
+  id          Int         @id @default(autoincrement())
+  name        String
+  price       Decimal     @db.Decimal(10, 2)
+  stock       Int
+  orderItems  OrderItem[]
+  isDeleted   Boolean
+  campaigns   CampaignMedicine[]
+}
+
+
+model Order {
+  id          Int         @id @default(autoincrement())
+  pharmacyId  Int
+  pharmacy    User        @relation(fields: [pharmacyId], references: [id])
+  orderDate   DateTime    @default(now())
+  items       OrderItem[]
+}
+
+
+model OrderItem {
+  id          Int         @id @default(autoincrement())
+  orderId     Int
+  order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  medicineId  Int
+  medicine    Medicine    @relation(fields: [medicineId], references: [id])
+  quantity    Int
+  unitPrice   Decimal     @db.Decimal(10, 2) // at the moment of purchase
+}
+
+model Campaign {
+  id           Int        @id @default(autoincrement())
+  title        String
+  discountRate Decimal    @db.Decimal(5, 2)
+  medicines    CampaignMedicine[] 
+  startDate    DateTime
+  endDate      DateTime
+}
+
+
+model CampaignMedicine {
+  @@id([campaignId, medicineId])
+  campaignId Int
+  campaign   Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  medicineId Int
+  medicine   Medicine @relation(fields: [medicineId], references: [id], onDelete: Cascade)
+}
